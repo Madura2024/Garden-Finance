@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Garden Finance 🪴
 
 A gamified savings tracker where your financial health determines the life of your virtual garden.
@@ -25,3 +26,6 @@ The frontend will start on `http://localhost:5173`.
 - **Health Index**: Real-time calculation of your financial stability.
 - **Glassmorphism UI**: Beautiful, premium design with smooth animations.
 - **Persistence**: Transactions are saved in a local SQLite database.
+=======
+# Garden-Finance
+>>>>>>> 76fd49e92c104c3d3a000c0718e172944fef9fcd
