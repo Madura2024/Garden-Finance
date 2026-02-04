@@ -1,26 +1,26 @@
 @echo off
 setlocal
-echo 🪴 Starting Garden Finance...
+echo 🪴 Starting Garden Finance Project...
 
-:: Kill any existing node/python processes related to this project (optional but helpful)
-:: taskkill /F /IM node.exe /T 2>nul
-:: taskkill /F /IM python.exe /T 2>nul
+:: Kill existing processes
+taskkill /F /IM node.exe /T 2>nul
+taskkill /F /IM python.exe /T 2>nul
 
-echo.
-echo [1/2] Starting Backend...
-start "Garden Backend" cmd /k "cd backend && pip install -r requirements.txt && python main.py"
+echo [1/3] Checking dependencies...
+if not exist "node_modules" npm install concurrently --no-save
 
-echo.
-echo [2/2] Starting Frontend...
-:: If node_modules is missing or corrupted, we remind the user to clean it if needed
-if not exist "frontend\node_modules" (
-    echo node_modules missing. Installing dependencies...
-)
-start "Garden Frontend" cmd /k "cd frontend && npm install && npm run dev"
+echo [2/3] Launching Backend Server...
+start "Garden Backend" /min cmd /k "cd backend && pip install -r requirements.txt && python main.py"
+
+echo [3/3] Launching Frontend UI...
+start "Garden Frontend" /min cmd /k "cd frontend && npm install && npm run dev"
 
 echo.
-echo ✨ Done! 
-echo Frontend: http://localhost:5173
-echo Backend:  http://localhost:8000
+echo ✨ Application is spinning up! 
+echo.
+echo 🔗 ONE LINK TO ACCESS EVERYTHING:
+echo    http://localhost:5173
+echo.
+echo (Wait a few seconds for servers to initialize before opening the link)
 echo.
 pause
